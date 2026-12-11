@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#G#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lotrextended:rope"
+    },
+    "G": {
+      "item": "lotrextended:gear_system"
+    }
+  },
+  "result": {
+    "item": "lotrextended:pulley_system",
+    "count": 4
+  }
+}

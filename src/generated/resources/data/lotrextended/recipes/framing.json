@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#F#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:logs"
+    },
+    "F": {
+      "item": "lotrextended:rope"
+    }
+  },
+  "result": {
+    "item": "lotrextended:framing",
+    "count": 4
+  }
+}

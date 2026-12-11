@@ -54,6 +54,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		buildStonecutterRecipes(consumer);
 		buildSmeltingRecipes(consumer);
 		buildSmithingRecipes(consumer);
+		buildEngineeringRecipies(consumer);
 		addOverrides();
 		checkForMissingRecipes();
 	}
@@ -1023,6 +1024,16 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.RIVENDELL_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.RIVENDELL_CRAFTING);
 		makeBowRecipe(consumer, ExtendedItems.LINDON_BOW, STICKS, "sticks", LOTRRecipes.LINDON_CRAFTING);
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.LINDON_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.LINDON_CRAFTING);
+		GENERATEDRECIPES.add(ExtendedItems.LOTHLORIEN_BOW.get().getRegistryName().getPath());
+		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.LOTHLORIEN_BOW.get(), LOTRRecipes.GALADHRIM_CRAFTING)
+		.pattern(" S#")
+		.pattern("S #")
+		.pattern(" S#")
+		.define('#', Ingredient.of(ExtendedItems.BOWSTRING.get()))
+		.define('S', Ingredient.of(LOTRItems.MALLORN_STICK.get()))
+		.unlockedBy("has_bowstring", has(ExtendedItems.BOWSTRING.get()))
+		.unlockedBy("has_mallorn_stick", has(LOTRItems.MALLORN_STICK.get()))
+		.save(consumer, ExtendedItems.LOTHLORIEN_BOW);
 		makeCrossbowRecipe(consumer, ExtendedItems.BRONZE_CROSSBOW, ExtendedTags.Items.BRONZE_INGOT, "bronze_ingot", null);
 		makeCrossbowRecipe(consumer, ExtendedItems.IRON_CROSSBOW, Tags.Items.INGOTS_IRON, "iron_ingot", null);
 		makeCrossbowRecipe(consumer, ExtendedItems.URUK_CROSSBOW, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel", LOTRRecipes.URUK_CRAFTING);
@@ -1718,6 +1729,35 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		CustomRecipeBuilder.special(ExtendedRecipeSerializers.EXTENDED_SMITHING_COIN_ONE.get()).save(consumer, LotrExtendedMod.MODID+":coin_minting_one");
 		CustomRecipeBuilder.special(ExtendedRecipeSerializers.EXTENDED_SMITHING_COIN_TEN.get()).save(consumer, LotrExtendedMod.MODID+":coin_minting_ten");
 		CustomRecipeBuilder.special(ExtendedRecipeSerializers.EXTENDED_SMITHING_COIN_HUNDRED.get()).save(consumer, LotrExtendedMod.MODID+":coin_minting_hundred");
+	}
+
+	private void buildEngineeringRecipies(Consumer<IFinishedRecipe> consumer) {
+		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.GEAR_SYSTEM.get(), 4)
+			.pattern("###")
+			.pattern("#W#")
+			.pattern("###")
+			.define('#', Ingredient.of(LOTRItems.GATE_GEAR.get()))
+			.define('W', Ingredient.of(PLANKS))
+			.unlockedBy("has_"+LOTRItems.GATE_GEAR.get().getRegistryName().getPath(), has(LOTRItems.GATE_GEAR.get()))
+			.save(consumer, ExtendedItems.GEAR_SYSTEM);
+
+		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.PULLEY_SYSTEM.get(), 4)
+			.pattern("###")
+			.pattern("#G#")
+			.pattern("###")
+			.define('#', Ingredient.of(ExtendedItems.ROPE.get()))
+			.define('G', Ingredient.of(ExtendedItems.GEAR_SYSTEM.get()))
+			.unlockedBy("has_"+ExtendedItems.ROPE.get().getRegistryName().getPath(), has(ExtendedItems.GEAR_SYSTEM.get()))
+			.save(consumer, ExtendedItems.PULLEY_SYSTEM);
+
+		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.FRAMING.get(), 4)
+			.pattern("###")
+			.pattern("#F#")
+			.pattern("###")
+			.define('#', Ingredient.of(LOGS))
+			.define('F', Ingredient.of(ExtendedItems.ROPE.get()))
+			.unlockedBy("has_"+ExtendedItems.ROPE.get().getRegistryName().getPath(), has(LOGS))
+			.save(consumer, ExtendedItems.FRAMING);`
 	}
 
 	private void buildSmeltingRecipes(Consumer<IFinishedRecipe> consumer) {

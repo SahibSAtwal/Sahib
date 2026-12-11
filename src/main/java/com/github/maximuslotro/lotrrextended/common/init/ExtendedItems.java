@@ -977,11 +977,36 @@ public class ExtendedItems {
 	public static RegistryObject<Item> LINDON_SHIELD = regItem("lindon_shield", () -> new LOTRShieldItem(LOTRMaterial.LINDON));
 	public static RegistryObject<Item> LINDON_BOW = regItem("lindon_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.LINDON));
 	public static RegistryObject<Item> LINDON_LONGSPEAR = regItem("lindon_longspear", () -> new ExtendedPikeItem(LOTRMaterial.LINDON.asTool(), LOTRItemGroups.COMBAT));
+	// Lothlorien
+	public static RegistryObject<Item> LOTHLORIEN_BOW = regItem("lothlorien_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.LOTHLORIEN));
 	// Galvorn
 	public static RegistryObject<Item> GALVORN_HELMET = regItem("galvorn_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.HEAD, "helmet"));
 	public static RegistryObject<Item> GALVORN_CHESTPLATE = regItem("galvorn_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.CHEST));
 	public static RegistryObject<Item> GALVORN_LEGGINGS = regItem("galvorn_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.LEGS));
 	public static RegistryObject<Item> GALVORN_BOOTS = regItem("galvorn_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.FEET));
+	
+	// Numenorean
+	public static RegistryObject<Item> NUMENOREAN_HELMET = regItem("numenorean_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.HEAD, "helmet"));
+	public static RegistryObject<Item> NUMENOREAN_CHESTPLATE = regItem("numenorean_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.CHEST));
+	public static RegistryObject<Item> NUMENOREAN_LEGGINGS = regItem("numenorean_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.LEGS));
+	public static RegistryObject<Item> NUMENOREAN_BOOTS = regItem("numenorean_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.FEET));
+	public static RegistryObject<Item> NUMENOREAN_SWORD = regItem("numenorean_sword",() -> new ExtendedSwordItem(LOTRMaterial.valueOf("NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> NUMENOREAN_SPEAR = regItem("numenorean_spear",() -> new SpearItem(LOTRMaterial.valueOf("NUMENOREAN")));
+	public static RegistryObject<Item> NUMENOREAN_DAGGER = regItem("numenorean_dagger",() -> new ExtendedDaggerItem(LOTRMaterial.valueOf("NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> NUMENOREAN_SHIELD = regItem("numenorean_shield", () -> new LOTRShieldItem(LOTRMaterial.valueOf("NUMENOREAN")));
+	public static RegistryObject<Item> NUMENOREAN_BOW = regItem("numenorean_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.GUNDABAD_URUK));
+	public static RegistryObject<Item> NUMENOREAN_PIKE = regItem("numenorean_pike", () -> new ExtendedPikeItem(LOTRMaterial.valueOf("NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+
+	// Black Numenorean
+	public static RegistryObject<Item> BLACK_NUMENOREAN_HELMET = regItem("black_numenorean_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.HEAD, "helmet"));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_CHESTPLATE = regItem("black_numenorean_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.CHEST));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_LEGGINGS = regItem("black_numenorean_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.LEGS));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_BOOTS = regItem("black_numenorean_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.FEET));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_SWORD = regItem("black_numenorean_sword",() -> new ExtendedSwordItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_SPEAR = regItem("black_numenorean_spear",() -> new SpearItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN")));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_DAGGER = regItem("black_numenorean_dagger",() -> new ExtendedDaggerItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_SHIELD = regItem("black_numenorean_shield", () -> new LOTRShieldItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN")));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_PIKE = regItem("black_numenorean_pike", () -> new ExtendedPikeItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
 	// misc equipment
 	public static RegistryObject<Item> LEATHER_HAT = regItem("leather_hat", ExtendedLeatherHatItem::new);
 	public static RegistryObject<Item> BARROW_BLADE = regItem("barrow_blade", ()-> new ExtendedBarrowBlade(LOTRItemGroups.COMBAT));
@@ -1048,6 +1073,11 @@ public class ExtendedItems {
 	public static RegistryObject<Item> COMBAT_TOME = regItem("combat_tome", () -> new ExtendedModifierReforgeTomeItem(new Properties().tab(LOTRItemGroups.MISC).stacksTo(1), "combat", ExtendedModifierType.TOOL_SPEED, ExtendedModifierType.TOOL_SILK));
 	public static RegistryObject<Item> ARTISAN_TOME = regItem("artisan_tome", () -> new ExtendedModifierReforgeTomeItem(new Properties().tab(LOTRItemGroups.MISC).stacksTo(1), "artisan", ExtendedModifierType.MELEE_KNOCKBACK, ExtendedModifierType.MELEE_DAMAGE, ExtendedModifierType.MELEE_REACH, ExtendedModifierType.MELEE_SPEED));
 	public static RegistryObject<Item> SMITH_TOME = regItem("smith_tome", () -> new ExtendedModifierRepairTomeItem(new Properties().tab(LOTRItemGroups.MISC).stacksTo(1), "ignore", "smith"));
+	
+	// Engineering
+	public static RegistryObject<Item> GEAR_SYSTEM = regItem("gear_system", () -> new Item(new Properties().tab(LOTRItemGroups.MISC).stacksTo(64)));
+	public static RegistryObject<Item> PULLEY_SYSTEM = regItem("pulley_system", () -> new Item(new Properties().tab(LOTRItemGroups.MISC).stacksTo(64)));
+	public static RegistryObject<Item> FRAMING = regItem("framing", () -> new Item(new Properties().tab(LOTRItemGroups.MISC).stacksTo(64)));
 
 	//########################################################################LORE##########################################################
 	public static RegistryObject<Item> SHARDS_OF_NARSIL = regBlockItemProps(ExtendedBlocks.SHARDS_OF_NARSIL, LOTRItemGroups.STORY, props -> props.rarity(Rarity.RARE));
