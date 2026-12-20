@@ -41,6 +41,25 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		for (RegistryObject<Item> item : ExtendedItems.ITEMS.getEntries()) {
 			addItem(item.get(), "");
 		}
+		addOverride("item.lotrextended.numenorean_helmet", "Numenorean Helmet");
+		addOverride("item.lotrextended.numenorean_chestplate", "Numenorean Chestplate");
+		addOverride("item.lotrextended.numenorean_leggings", "Numenorean Leggings");
+		addOverride("item.lotrextended.numenorean_boots", "Numenorean Boots");
+		addOverride("item.lotrextended.numenorean_sword", "Numenorean Sword");
+		addOverride("item.lotrextended.numenorean_spear", "Numenorean Spear");
+		addOverride("item.lotrextended.numenorean_dagger", "Numenorean Dagger");
+		addOverride("item.lotrextended.numenorean_shield", "Numenorean Shield");
+		addOverride("item.lotrextended.numenorean_bow", "Numenorean Bow");
+		addOverride("item.lotrextended.numenorean_pike", "Numenorean Pike");
+		addOverride("item.lotrextended.black_numenorean_helmet", "Black Numenorean Helmet");
+		addOverride("item.lotrextended.black_numenorean_chestplate", "Black Numenorean Chestplate");
+		addOverride("item.lotrextended.black_numenorean_leggings", "Black Numenorean Leggings");
+		addOverride("item.lotrextended.black_numenorean_boots", "Black Numenorean Boots");
+		addOverride("item.lotrextended.black_numenorean_sword", "Black Numenorean Sword");
+		addOverride("item.lotrextended.black_numenorean_spear", "Black Numenorean Spear");
+		addOverride("item.lotrextended.black_numenorean_dagger", "Black Numenorean Dagger");
+		addOverride("item.lotrextended.black_numenorean_shield", "Black Numenorean Shield");
+		addOverride("item.lotrextended.black_numenorean_pike", "Black Numenorean Pike");
 		// Try Add New Biome Names
 		for (String biome : DataGenValueHolder.biomeNames) {
 			addD(biome);
